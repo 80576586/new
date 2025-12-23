@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>眼科术语单词本</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-eye"></i> 眼科术语单词本</h1>
+            <p class="subtitle">收录眼科专业术语 - 中英文对照</p>
+        </header>
+
+        <div class="search-container">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="输入英文或中文进行搜索...">
+                <button id="clearSearch" class="clear-btn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="stats">
+                <span id="termCount">共加载 0 个术语</span>
+                <span id="filteredCount"></span>
+            </div>
+        </div>
+
+        <div class="controls">
+            <div class="sort-controls">
+                <label for="sortSelect">排序方式：</label>
+                <select id="sortSelect">
+                    <option value="english-asc">英文 A-Z</option>
+                    <option value="english-desc">英文 Z-A</option>
+                    <option value="chinese-asc">中文 A-Z</option>
+                    <option value="chinese-desc">中文 Z-A</option>
+                    <option value="category-asc">按分类</option>
+                </select>
+            </div>
+            
+            <button id="toggleView" class="view-toggle">
+                <i class="fas fa-th-list"></i> 切换视图
+            </button>
+        </div>
+
+        <main>
+            <div class="terms-container" id="termsContainer">
+                <!-- 术语卡片将在这里动态生成 -->
+            </div>
+        </main>
+
+        <div class="category-filter">
+            <h3>按分类筛选：</h3>
+            <div class="category-tags" id="categoryTags">
+                <!-- 分类标签将在这里动态生成 -->
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2023 眼科术语单词本 | 共收录 <span id="totalTerms">0</span> 个专业术语</p>
+        </footer>
+    </div>
+
+    <!-- 模态框 - 查看详情 -->
+    <div id="termModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2 id="modalTitle">术语详情</h2>
+            <div class="modal-body">
+                <div class="term-detail">
+                    <div class="detail-row">
+                        <strong>英文：</strong>
+                        <span id="modalEnglish"></span>
+                    </div>
+                    <div class="detail-row">
+                        <strong>中文：</strong>
+                        <span id="modalChinese"></span>
+                    </div>
+                    <div class="detail-row">
+                        <strong>分类：</strong>
+                        <span id="modalCategory"></span>
+                    </div>
+                    <div class="detail-row">
+                        <strong>缩写：</strong>
+                        <span id="modalAbbreviation"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="terms-data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
